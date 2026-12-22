@@ -27,6 +27,11 @@ export default function AboutPage() {
         title="About Sunway Solution"
         subtitle="Your trusted partner in professional housekeeping, deep cleaning, manpower supply, and integrated facility management."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        image={{
+          src: "/images/about-team-navy.jpg",
+          alt: "Sunway Solution housekeeping team",
+        }}
+        stat={companyInfo.stats[0]}
       />
 
       <section className="overflow-hidden bg-white py-16 lg:py-24">

@@ -2,7 +2,7 @@ export const companyInfo = {
   name: "Sunway Solution",
   tagline: "Bringing Freshness, Cleanliness & Comfort to Every Corner",
   description:
-    "Sunway Solution is a trusted housekeeping and integrated facility management company in Ahmedabad, delivering reliable, cost-effective, and high-quality cleaning solutions for residential, commercial, corporate, and industrial spaces.",
+    `Sunway Solution provides reliable, affordable housekeeping and facility management services for residential, commercial, corporate, and industrial spaces in Ahmedabad.`,
   phone: "+91 8780438805",
   secondaryPhone: "+91 9313546962",
   email: "sunwaysolutionahmedabad@gmail.com",
