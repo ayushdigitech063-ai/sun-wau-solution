@@ -8,7 +8,7 @@ import { companyInfo } from "@/data/company";
 
 export function AboutSection() {
   return (
-    <section className="overflow-hidden bg-background py-16 lg:py-24">
+    <section className="overflow-hidden bg-background py-16 lg:py-19">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal direction="left" className="relative">

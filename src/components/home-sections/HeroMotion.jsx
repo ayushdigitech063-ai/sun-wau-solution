@@ -37,13 +37,13 @@ export function HeroMotionLine({ children, delay = 0, className }) {
   );
 }
 
-export function HeroMotionHighlight({ children, delay = 0.45 }) {
+export function HeroMotionHighlight({ children, delay = 0.45, className }) {
   return (
     <motion.span
       initial={{ opacity: 0.85, scale: 0.98 }}
       animate={{ opacity: 1, scale: [0.98, 1.03, 1] }}
       transition={{ duration: 0.45, delay, ease }}
-      className="inline-block text-primary"
+      className={`inline-block ${className || "text-primary"}`}
     >
       {children}
     </motion.span>

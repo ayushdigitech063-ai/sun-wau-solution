@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
