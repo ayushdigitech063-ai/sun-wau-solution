@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
-import { validateContactForm } from "@/lib/validations";
+import { validateContactForm } from "@/validations/contact";
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
