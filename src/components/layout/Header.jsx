@@ -49,7 +49,7 @@ export function Header() {
           </Button>
         </div>
 
-        {/* <MobileMenu items={mainNavItems} /> */}
+        <MobileMenu items={mainNavItems} />
       </Container>
     </HeaderShell>
   );
