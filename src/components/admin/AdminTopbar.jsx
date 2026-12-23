@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/components/ui/ToastProvider";
+import { logoutAdmin } from "@/services/admin.service";
 
 /**
  * Sticky admin topbar with mobile sidebar trigger and logout action.
@@ -8,12 +11,23 @@ import { useRouter } from "next/navigation";
  */
 export function AdminTopbar({ title = "Dashboard", onMenuClick }) {
   const router = useRouter();
+  const toast = useToast();
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleLogout = () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("admin_token");
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      const data = await logoutAdmin();
+      toast.success(data?.message || "Logout successful.");
+    } catch (err) {
+      toast.error(err.message || "Logout failed, clearing local session.");
+    } finally {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("admin_token");
+      }
+      setLoggingOut(false);
+      router.replace("/admin/login/");
     }
-    router.push("/admin/login/");
   };
 
   return (
@@ -42,9 +56,10 @@ export function AdminTopbar({ title = "Dashboard", onMenuClick }) {
       <button
         type="button"
         onClick={handleLogout}
-        className="rounded-xl border border-border bg-light-blue px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-primary/40 hover:text-primary"
+        disabled={loggingOut}
+        className="rounded-xl border border-border bg-light-blue px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-50"
       >
-        Logout
+        {loggingOut ? "Logging out..." : "Logout"}
       </button>
     </header>
   );

@@ -4,14 +4,23 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
+import { createEnquiry } from "@/services/enquiry.service";
 import { validateContactForm } from "@/validations/contact";
 
 export function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const toast = useToast();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const result = validateContactForm(form);
     if (!result.valid) {
@@ -19,9 +28,24 @@ export function ContactForm() {
       setSubmitted(false);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
-    setForm({ name: "", email: "", message: "" });
+    setSubmitted(false);
+    setLoading(true);
+
+    try {
+      const data = await createEnquiry(form);
+      const msg =
+        data?.message ||
+        "Thank you for contacting Sunway Solution. We will reach out to you soon.";
+      setSubmitted(true);
+      toast.success(msg);
+      setForm({ name: "", email: "", phone: "", message: "" });
+    } catch (err) {
+      toast.error(err.message || "Unable to submit enquiry. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -83,6 +107,19 @@ export function ContactForm() {
         />
       </div>
 
+      <Input
+        id="contact-phone"
+        label="Phone Number"
+        type="tel"
+        placeholder="+91 98765 43210"
+        value={form.phone}
+        onChange={(e) =>
+          setForm((prev) => ({ ...prev, phone: e.target.value }))
+        }
+        error={errors.phone}
+        required
+      />
+
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="contact-message"
@@ -108,8 +145,13 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      <Button type="submit" size="lg" className="w-full sm:w-auto">
-        Submit Inquiry
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full sm:w-auto"
+        disabled={loading}
+      >
+        {loading ? "Submitting..." : "Submit Inquiry"}
         <ArrowRightIcon className="h-4 w-4" />
       </Button>
     </form>

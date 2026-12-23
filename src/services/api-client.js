@@ -24,7 +24,10 @@ export async function apiClient(endpoint, options = {}) {
 
   if (!response.ok) {
     const message = data?.message || data?.error || "Request failed";
-    throw new Error(message);
+    const err = new Error(message);
+    err.status = response.status;
+    err.errors = data?.errors || null;
+    throw err;
   }
 
   return data;

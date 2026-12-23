@@ -7,11 +7,13 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
 import { loginAdmin } from "@/services/admin.service";
 import { validateAdminLogin } from "@/validations/admin-login";
 
 export function AdminLoginForm() {
   const router = useRouter();
+  const toast = useToast();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("");
@@ -39,10 +41,14 @@ export function AdminLoginForm() {
       if (data?.token && typeof window !== "undefined") {
         localStorage.setItem("admin_token", data.token);
       }
-      setStatus(data?.message || "Login successful.");
+      const msg = data?.message || "Login successful.";
+      setStatus(msg);
+      toast.success(msg);
       router.replace("/admin/dashboard/");
     } catch (err) {
-      setApiError(err.message || "Unable to sign in. Please try again.");
+      const errMsg = err.message || "Unable to sign in. Please try again.";
+      setApiError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -73,24 +79,6 @@ export function AdminLoginForm() {
           Enter your administrator credentials to continue.
         </p>
       </div>
-
-      {apiError ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs font-medium text-red-600"
-        >
-          {apiError}
-        </div>
-      ) : null}
-
-      {status ? (
-        <div
-          role="status"
-          className="rounded-xl border border-primary/30 bg-light-green p-3.5 text-xs font-medium text-primary"
-        >
-          {status}
-        </div>
-      ) : null}
 
       <div className="space-y-4">
         <Input

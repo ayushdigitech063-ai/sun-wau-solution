@@ -11,3 +11,13 @@ export async function loginAdmin(credentials) {
     body: JSON.stringify(credentials),
   });
 }
+
+/**
+ * Logs out the current admin user via POST /api/admin/logout.
+ * @returns {Promise<any>}
+ */
+export async function logoutAdmin() {
+  return apiClient("/api/admin/logout", {
+    method: "POST",
+  });
+}
